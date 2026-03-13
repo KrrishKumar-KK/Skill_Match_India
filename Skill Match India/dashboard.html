@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="images/logo copy.png" alt="SkillMatch India Logo" class="brand-logo">
+                <span class="brand-name">SkillMatch India</span>
+            </div>
+        </div>
+        <div class="header-right-icons">
+            <select id="language-switcher" class="language-selector">
+                <option value="en">English</option>
+                <option value="hi">हिंदी</option>
+                <option value="mr">मराठी</option>
+            </select>
+            <img src="images/digital india.png" alt="Government of India Logo" class="emblem-icon">
+    <img src="images/natinal emblem india.jpg" alt="Tiger" class="tiger-icon">
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <aside class="sidebar">
+            <h3 data-lang-key="profile_completion_heading">Profile Completion</h3>
+            <div class="profile-completion-bar">
+                <div class="completion-fill" style="width: 70%;"></div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" x2="21" y1="9" y2="9"/><line x1="9" x2="9" y1="21" y1="9"/></svg>
+                    <span data-lang-key="dashboard_link">Dashboard</span>
+                </a>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>
+                    <span data-lang-key="applications_link">My Applications</span>
+                </a>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell"><path d="M6 8a6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.375 22C10.55 22.827 11.22 23.5 12 23.5c0.78 0 1.45-0.673 1.625-1.5"/></svg>
+                    <span data-lang-key="notifications_heading">Notifications</span>
+                </a>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span data-lang-key="reviews_heading">Internship Reviews</span>
+                </a>
+            </nav>
+        </aside>
+        <section class="dashboard-main-content">
+            <h2 data-lang-key="dashboard_heading_candidate">Candidate Dashboard</h2>
+            <div class="filter-section">
+                <h3 data-lang-key="filter_heading">Find Your Ideal Internship</h3>
+                <div class="filter-group" data-filter-type="qualification">
+                    <label data-lang-key="qualification_label">🎓Educational Qualification:</label>
+                    <div class="filter-tags">
+                        <span class="filter-tag" data-filter="bachelor">Bachelor's Degree</span>
+                        <span class="filter-tag" data-filter="master">Master's Degree</span>
+                        <span class="filter-tag" data-filter="phd">PhD</span>
+                        <span class="filter-tag" data-filter="diploma">Diploma</span>
+                        <span class="filter-tag" data-filter="12th">12th Grade</span>
+                    </div>
+                </div>
+                
+                <div class="filter-group" data-filter-type="location">
+                    <label data-lang-key="location_label">📍Location:</label>
+                    <div class="dropdown-container">
+                        <select id="state-select">
+                            <option value="">Select State</option>
+                        </select>
+                        <select id="city-select" disabled>
+                            <option value="">Select City</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-group" data-filter-type="skills">
+                    <label data-lang-key="skills_label">⚡Skills:</label>
+                    <div class="filter-tags" id="skills-filter-tags">
+                        <span class="filter-tag" data-filter="programming">Programming</span>
+                        <span class="filter-tag" data-filter="marketing">Marketing</span>
+                        <span class="filter-tag" data-filter="datascience">Data Science</span>
+                        <span class="filter-tag" data-filter="uiux">UI/UX</span>
+                        <span class="filter-tag" data-filter="finance">Finance</span>
+                        <span class="filter-tag" data-filter="management">Management</span>
+                        <span class="filter-tag" data-filter="writing">Writing</span>
+                        <span class="filter-tag" data-filter="webdevelopment">Web Development</span>
+                        <span class="filter-tag" data-filter="policyanalysis">Policy Analysis</span>
+                        <span class="filter-tag" data-filter="communication">Communication</span>
+                        <span class="filter-tag" data-filter="accounting">Accounting</span>
+                        <span class="filter-tag" data-filter="corporatelaw">Corporate Law</span>
+                        
+    
+
+                    </div>
+                    <div class="user-skill-input-container">
+                        <input type="text" id="user-skill-input" placeholder="Add your own skill...">
+                        <button id="add-skill-btn" class="btn">Add Skill</button>
+                    </div>
+                </div>
+                <div class="filter-group" data-filter-type="stipend">
+                    <label data-lang-key="stipend_label">💰Stipend:</label>
+                    <div class="filter-tags">
+                        <span class="filter-tag" data-filter="low">₹10K - 20K</span>
+                        <span class="filter-tag" data-filter="medium">₹20K - 30K</span>
+                        <span class="filter-tag" data-filter="high">₹30K+</span>
+                        <span class="filter-tag" data-filter="unpaid">Unpaid</span>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button id="get-recommendations-btn" class="btn recommend-btn" data-lang-key="recommend_button">Get Recommendations</button>
+                    <button id="reset-filters-btn" class="btn reset-btn" data-lang-key="reset_button">Reset Filters</button>
+                </div>
+            </div>
+            
+            <h3 data-lang-key="recommendations_heading">Top Internship Recommendations</h3>
+            <div class="recommendations-grid">
+                <div class="recommendation-card" data-qualification="bachelor" data-skills="programming" data-stipend="low" data-location="remote">
+                    <h4 class="rec-title">Software Dev Intern</h4>
+                    <p class="rec-company">Innovate Solutions</p>
+                    <p class="rec-details"><strong>Stipend:</strong> ₹15,000 /month</p>
+                    <p class="rec-details"><strong>Location:</strong> Remote</p>
+                    <p class="rec-details"><strong>Qualification:</strong> Bachelor's Degree</p>
+                    <p class="rec-details"><strong>Skills:</strong> Programming</p>
+                </div>
+                <div class="recommendation-card" data-qualification="master" data-skills="datascience" data-stipend="high" data-location="bangalore">
+                    <h4 class="rec-title">Data Science Intern</h4>
+                    <p class="rec-company">Data Dynamics</p>
+                    <p class="rec-details"><strong>Stipend:</strong> ₹35,000 /month</p>
+                    <p class="rec-details"><strong>Location:</strong> Bangalore</p>
+                    <p class="rec-details"><strong>Qualification:</strong> Master's Degree</p>
+                    <p class="rec-details"><strong>Skills:</strong> Data Science</p>
+                </div>
+                <div class="recommendation-card" data-qualification="bachelor" data-skills="marketing" data-stipend="medium" data-location="delhi">
+                    <h4 class="rec-title">Digital Marketing Intern</h4>
+                    <p class="rec-company">Market Growth</p>
+                    <p class="rec-details"><strong>Stipend:</strong> ₹22,000 /month</p>
+                    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+                    <p class="rec-details"><strong>Qualification:</strong> Bachelor's Degree</p>
+                    <p class="rec-details"><strong>Skills:</strong> Marketing</p>
+                </div>
+                <div class="recommendation-card" data-qualification="phd" data-skills="programming,datascience" data-stipend="high" data-location="hyderabad">
+                    <h4 class="rec-title">Research Intern</h4>
+                    <p class="rec-company">Tech Innovators</p>
+                    <p class="rec-details"><strong>Stipend:</strong> ₹25,000 /month</p>
+                    <p class="rec-details"><strong>Location:</strong> Hyderabad</p>
+                    <p class="rec-details"><strong>Qualification:</strong> PhD</p>
+                    <p class="rec-details"><strong>Skills:</strong> Programming, Data Science</p>
+                </div>
+
+                 <div class="recommendation-card" data-qualification="bachelor" data-skills="programming,uiux" data-stipend="low" data-location="remote">
+                    <h4 class="rec-title">Software Dev Intern</h4>
+                    <p class="rec-company">Innovate Solutions</p>
+                    <p class="rec-details"><strong>Stipend:</strong> ₹15,000 /month</p>
+                    <p class="rec-details"><strong>Location:</strong> Remote</p>
+                    <p class="rec-details"><strong>Qualification:</strong> Bachelor's Degree</p>
+                    <p class="rec-details"><strong>Skills:</strong> Programming</p>
+                </div>
+                
+<div class="recommendation-card" data-qualification="ug" data-skills="research,writing,datascience" data-stipend="unpaid" data-location="remote">
+    <h4 class="rec-title">MyGov Internship</h4>
+    <p class="rec-company">Government of India (through MyGov)</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid (certificate only)</p>
+    <p class="rec-details"><strong>Location:</strong> Remote</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG</p>
+    <p class="rec-details"><strong>Skills:</strong>Research,Writing,Data Analysis</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="master" data-skills="programming,marketing,datascience,uiux,finance,management,webdevelopment" data-stipend="variable" data-location="remote">
+    <h4 class="rec-title">AICTE Internship</h4>
+    <p class="rec-company">AICTE</p>
+    <p class="rec-details"><strong>Stipend:</strong> ₹5,000-15,000</p>
+    <p class="rec-details"><strong>Location:</strong> Remote</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG/PG</p>
+    <p class="rec-details"><strong>Skills:</strong> Programming,Data Science,Management</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="phd" data-skills="research,policyanalysis" data-stipend="unpaid" data-location="delhi">
+    <h4 class="rec-title">NITI Aayog Internship</h4>
+    <p class="rec-company">NITI Aayog</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid (certificate only)</p>
+    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+    <p class="rec-details"><strong>Qualification:</strong>PG, research scholars</p>
+    <p class="rec-details"><strong>Skills:</strong>Research,Policy Analysis</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="phd" data-skills="policyanalysis,communication" data-stipend="low" data-location="delhi">
+    <h4 class="rec-title">MEA Internship</h4>
+    <p class="rec-company">Ministry of External Affairs</p>
+    <p class="rec-details"><strong>Stipend:</strong> ₹10,000 /month</p>
+    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+    <p class="rec-details"><strong>Qualification:</strong> PG, research scholars</p>
+    <p class="rec-details"><strong>Skills:</strong> Communication,Policy analysis</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="ug" data-skills="finance,accounting,corporatelaw" data-stipend="unpaid" data-location="delhi">
+    <h4 class="rec-title">MCA Internship</h4>
+    <p class="rec-company">Ministry of Corporate Affairs</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid</p>
+    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG/PG</p>
+    <p class="rec-details"><strong>Skills:</strong>Corporate Law, Finance,Accounting</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="master" data-skills="policyanalysis" data-stipend="unpaid" data-location="delhi">
+    <h4 class="rec-title">Ministry of Law & Justice Internship</h4>
+    <p class="rec-company">Ministry of Law & Justice</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid</p>
+    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG/PG</p>
+    <p class="rec-details"><strong>Skills:</strong>Policy Analysis,Drafting,Legal Research</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="ug" data-skills="research" data-stipend="unpaid" data-location="mumbai">
+    <h4 class="rec-title">DRDO Internship</h4>
+    <p class="rec-company">DRDO</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid (certificate only)</p>
+    <p class="rec-details"><strong>Location:</strong>Mumbai</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG/PG</p>
+    <p class="rec-details"><strong>Skills:</strong>Research, Data Analysis</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="master" data-skills="research" data-stipend="unpaid" data-location="bangalore">
+    <h4 class="rec-title">ISRO Internship</h4>
+    <p class="rec-company">ISRO</p>
+    <p class="rec-details"><strong>Stipend:</strong> Unpaid</p>
+    <p class="rec-details"><strong>Location:</strong> Bangalore</p>
+    <p class="rec-details"><strong>Qualification:</strong> UG/PG</p>
+    <p class="rec-details"><strong>Skills:</strong> Research</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="phd" data-skills="finance,management,accounting" data-stipend="medium" data-location="mumbai">
+    <h4 class="rec-title">RBI Internship</h4>
+    <p class="rec-company">Reserve Bank of India</p>
+    <p class="rec-details"><strong>Stipend:</strong> ₹20,000-30,000 /month</p>
+    <p class="rec-details"><strong>Location:</strong> Mumbai</p>
+    <p class="rec-details"><strong>Qualification:</strong>PhD </p>
+    <p class="rec-details"><strong>Skills:</strong> Economics,Finance,Research</p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="pg" data-skills="finance,management,policyanalysis,accounting,corporatelaw" data-stipend="low" data-location="mumbai">
+    <h4 class="rec-title">SEBI Internship</h4>
+    <p class="rec-company">SEBI</p>
+    <p class="rec-details"><strong>Stipend:</strong> ₹15,000 /month</p>
+    <p class="rec-details"><strong>Location:</strong> Mumbai</p>
+    <p class="rec-details"><strong>Qualification:</strong> PG</p>
+    <p class="rec-details"><strong>Skills:</strong>Law, Finance, Economics </p>
+</div>
+
+
+<div class="recommendation-card" data-qualification="12th" data-skills="marketing,finance,accounting,communication" data-stipend="low" data-location="delhi">
+    <h4 class="rec-title">Delhi Govt Business Blasters Internship</h4>
+    <p class="rec-company">Delhi Government</p>
+    <p class="rec-details"><strong>Stipend:</strong> ₹5,000-8,000 /month</p>
+    <p class="rec-details"><strong>Location:</strong> Delhi</p>
+    <p class="rec-details"><strong>Qualification:</strong> Delhi school & college students</p>
+    <p class="rec-details"><strong>Skills:</strong>Marketing,Finance</p>
+</div>
+                
+
+
+                
+            </div>
+
+            <div class="new-section">
+                <h3 data-lang-key="applications_tracking_heading">Application Tracking</h3>
+                <div class="placeholder-card">
+                    <h4 data-lang-key="application_tracking_heading_placeholder">Your applications will appear here.</h4>
+                </div>
+            </div>
+            <div class="new-section">
+                <h3 data-lang-key="document_management_heading">Document Management</h3>
+                <div class="placeholder-card">
+                    <h4 data-lang-key="document_management_heading_placeholder">Upload and manage your documents here.</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="main-footer">
+    <div class="footer-left-logos">
+        <img src="images/logo copy.png" alt="SkillMatch India Logo" class="footer-logo">
+        <img src="images/digital india.png" alt="GOI Logo" class="footer-logo">
+    </div>
+    <p class="footer-heading">PM Internship Portal © 2025</p>
+    <div class="footer-right-logos">
+        <img src="images/ministry of education.png" alt="GOI Logo" class="footer-logo">
+        
+    </div>
+</footer>
+
+    <script src="translation.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
